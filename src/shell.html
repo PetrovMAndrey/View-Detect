@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" data-density="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>View&amp;Detect — сравнение документов</title>
+<style>/* VIEW_DETECT_STYLES */</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- Lucide PanelLeftClose / PanelLeftOpen, https://lucide.dev
+ISC License
+Copyright (c) 2026 Lucide Icons and Contributors
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->
+<symbol id="i-panel-left-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></symbol>
+<symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M4 7l3-3M4 7l3 3"/><path d="M20 17h-9M20 17l-3 3M20 17l-3-3"/></symbol>
+<symbol id="i-new" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 9v6M9 12h6"/></symbol>
+<symbol id="i-res" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7M4 12h11M4 18h6"/><path d="M18 5v14M18 5l-3 3M18 5l3 3"/></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M12 4L7 9M12 4l5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/><path d="M9 12h6M9 16h4"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/><path d="M8.5 17v-4h1.2a1.4 1.4 0 0 1 0 2.8H8.5"/></symbol>
+<symbol id="i-xls" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9 4v16M3 15h18"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h11M4 16h14M4 21h7"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.2L18 9l-4.4 1.8L12 15l-1.6-4.2L6 9l4.4-1.8z"/><path d="M18 16l.8 2L21 19l-2.2.9L18 22l-.8-2.1L15 19l2.2-1z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 17l-3-3M7 17l3-3"/><path d="M17 20V7M17 7l-3 3M17 7l3 3"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-6 7v6l-4-2v-4z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h7V4M8 20v-6h8v6"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a2 2 0 0 1-2 2H8l-4 3V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l8.5 15H3.5z"/><path d="M12 10v4M12 17v.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.9 9.9 0 0 1 12 6c6.5 0 10 6 10 6s-1 1.7-2.8 3.2"/><path d="M6.3 7.8C3.8 9.4 2 12 2 12s3.5 6 10 6c1.6 0 3-.4 4.2-1"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.4l-1.7-4.6L6 9.2l4.3-1.6z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+<symbol id="i-cols" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-uni" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h7M4 12h13M4 18h9"/><path d="M17 4v4M15 6h4" opacity=".85"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M12 16l-4-4M12 16l4-4"/><path d="M4 20h16"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 2.5 14.7 0 17M12 3.5c-2.5 2.3-2.5 14.7 0 17"/></symbol>
+<symbol id="i-pack" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3"/><path d="M3 12h18M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 12h.01M12 12h.01M18 12h.01"/></symbol>
+<symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M19 12l-5-5M19 12l-5 5"/></symbol>
+<symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M5 12l5-5M5 12l5 5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></symbol>
+<symbol id="i-excel" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9l4 6M12 9l-4 6M14 9h3M14 12h3"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <!-- ================= БОКОВАЯ ПАНЕЛЬ ================= -->
+  <aside class="sidebar" aria-label="Основная навигация">
+    <div class="side-brand">
+      <div class="logo"><svg><use href="#i-logo"></use></svg></div>
+      <div class="brand-txt">
+        <div class="brand-name">View&amp;Detect</div>
+        <div class="brand-sub">Сравнение документов</div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Свернуть панель" aria-expanded="true" title="Свернуть панель"><svg aria-hidden="true"><use href="#i-panel-left-close"></use></svg></button>
+    </div>
+    <nav class="side-nav">
+      <button class="side-link on" data-screen="new">
+        <svg><use href="#i-new"></use></svg><span class="txt">Новое сравнение</span>
+      </button>
+      <button class="side-link" data-screen="results">
+        <svg><use href="#i-res"></use></svg><span class="txt">Результаты</span>
+        <span class="sl-badge" id="navResBadge" hidden>0</span>
+      </button>
+      <button class="side-link" data-screen="history">
+        <svg><use href="#i-hist"></use></svg><span class="txt">История</span>
+        <span class="sl-badge" id="navHistBadge" hidden>0</span>
+      </button>
+      <button class="side-link" data-screen="settings">
+        <svg><use href="#i-set"></use></svg><span class="txt">Настройки</span>
+      </button>
+    </nav>
+    <div class="side-foot">
+      <div class="side-note">
+        <svg><use href="#i-shield"></use></svg>
+        <span>Обработка на устройстве. Без интернета и регистрации.</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= ОСНОВНАЯ ОБЛАСТЬ ================= -->
+  <div class="main">
+    <header class="topbar">
+      <div class="top-title" id="topTitle">Новое сравнение</div>
+      <button class="cur-chip" id="curChip" title="Вернуться к текущему сравнению">
+        <svg><use href="#i-res"></use></svg><span id="curChipTxt">Текущее сравнение</span>
+      </button>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnTheme" title="Переключить тему" aria-label="Переключить тему">
+          <svg id="themeIco"><use href="#i-moon"></use></svg>
+        </button>
+        <button class="icon-btn" id="btnHelp" title="О приложении" aria-label="О приложении">
+          <svg><use href="#i-info"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ---------- ЭКРАН 1: НОВОЕ СРАВНЕНИЕ ---------- -->
+    <main class="screen on" id="screen-new">
+      <div class="wrap">
+        <div class="welcome" id="welcome">
+          <svg><use href="#i-info"></use></svg>
+          <div>
+            <b>Сравните две версии документа.</b>
+            <p>Первый документ — оригинал, второй — проверяемая версия. Ниже можно загрузить файлы, вставить текст или открыть готовый демонстрационный пример.</p>
+          </div>
+          <button class="icon-btn" id="welcomeClose" aria-label="Скрыть"><svg><use href="#i-x"></use></svg></button>
+        </div>
+
+        <div class="type-row" id="typeRow" role="tablist" aria-label="Тип сравнения">
+          <button class="type-chip on" data-type="auto"><svg><use href="#i-auto"></use></svg>Авто</button>
+          <button class="type-chip" data-type="word"><svg><use href="#i-doc"></use></svg>Word</button>
+          <button class="type-chip" data-type="pdf"><svg><use href="#i-pdf"></use></svg>PDF</button>
+          <button class="type-chip" data-type="excel"><svg><use href="#i-xls"></use></svg>Excel</button>
+          <button class="type-chip" data-type="text"><svg><use href="#i-text"></use></svg>Текст</button>
+          <button class="type-chip" data-type="code"><svg><use href="#i-code"></use></svg>Код</button>
+        </div>
+
+        <div class="drop-grid">
+          <div class="drop-card" id="cardA">
+            <div class="drop-top">
+              <span class="drop-role a">Оригинал</span>
+              <span class="badge badge-demo" id="fmtA">исходный документ</span>
+            </div>
+            <div class="src-tabs" role="tablist">
+              <button class="src-tab on" data-src="file" data-side="a">Файл</button>
+              <button class="src-tab" data-src="text" data-side="a">Текст</button>
+            </div>
+            <div data-pane="file" data-side="a">
+              <div class="drop-zone" id="dropA" tabindex="0" role="button" aria-label="Выбрать файл оригинала">
+                <div class="dz-ico"><svg><use href="#i-upload"></use></svg></div>
+                <div class="dz-title" id="dzTitleA">Перетащите файл или нажмите для выбора</div>
+                <div class="dz-hint" id="dzHintA"><b>DOCX, PDF, XLSX, CSV, TXT</b> · до 25 МБ</div>
+                <button class="btn btn-sm btn-soft" id="btnPickA" type="button">Выбрать файл</button>
+              </div>
+              <div class="file-row" id="fileA" hidden></div>
+            </div>
+            <div data-pane="text" data-side="a" hidden>
+              <textarea class="textarea" id="txtA" aria-label="Оригинал" placeholder="Вставьте или введите исходный текст…" spellcheck="false"></textarea>
+              <div class="row" style="margin-top:6px">
+                <button class="btn btn-sm" data-paste="a"><svg><use href="#i-clip"></use></svg>Вставить</button>
+                <span class="hint" id="cntA">0 символов</span>
+              </div>
+            </div>
+            <input type="file" id="inpA" hidden>
+          </div>
+
+          <div class="swap-col">
+            <button class="swap-btn" id="btnSwap" title="Поменять документы местами" aria-label="Поменять документы местами">
+              <svg><use href="#i-swap"></use></svg>
+            </button>
+          </div>
+
+          <div class="drop-card" id="cardB">
+            <div class="drop-top">
+              <span class="drop-role">Проверяемая версия</span>
+              <span class="badge badge-demo" id="fmtB">новая редакция</span>
+            </div>
+            <div class="src-tabs" role="tablist">
+              <button class="src-tab on" data-src="file" data-side="b">Файл</button>
+              <button class="src-tab" data-src="text" data-side="b">Текст</button>
+            </div>
+            <div data-pane="file" data-side="b">
+              <div class="drop-zone" id="dropB" tabindex="0" role="button" aria-label="Выбрать файл проверяемой версии">
+                <div class="dz-ico"><svg><use href="#i-upload"></use></svg></div>
+                <div class="dz-title" id="dzTitleB">Перетащите файл или нажмите для выбора</div>
+                <div class="dz-hint" id="dzHintB"><b>DOCX, PDF, XLSX, CSV, TXT</b> · до 25 МБ</div>
+                <button class="btn btn-sm btn-soft" id="btnPickB" type="button">Выбрать файл</button>
+              </div>
+              <div class="file-row" id="fileB" hidden></div>
+            </div>
+            <div data-pane="text" data-side="b" hidden>
+              <textarea class="textarea" id="txtB" aria-label="Проверяемая версия" placeholder="Вставьте или введите новую редакцию…" spellcheck="false"></textarea>
+              <div class="row" style="margin-top:6px">
+                <button class="btn btn-sm" data-paste="b"><svg><use href="#i-clip"></use></svg>Вставить</button>
+                <span class="hint" id="cntB">0 символов</span>
+              </div>
+            </div>
+            <input type="file" id="inpB" hidden>
+          </div>
+        </div>
+
+        <div id="codeOpts" class="opt-block" hidden>
+          <div class="opt-body" style="display:block;border-top:0;padding:12px 13px">
+            <div class="row">
+              <div class="field" style="max-width:230px">
+                <span class="lab">Язык программирования</span>
+                <select class="select" id="langProg">
+                  <option value="js">JavaScript</option>
+                  <option value="ts">TypeScript</option>
+                  <option value="py">Python</option>
+                  <option value="java">Java</option>
+                  <option value="cs">C#</option>
+                  <option value="php">PHP</option>
+                  <option value="sql">SQL</option>
+                  <option value="html">HTML</option>
+                  <option value="css">CSS</option>
+                  <option value="go">Go</option>
+                </select>
+              </div>
+              <div class="field" style="max-width:230px">
+                <span class="lab">Отображение</span>
+                <select class="select" id="codeViewMode">
+                  <option value="uni">Единый список строк</option>
+                  <option value="par">Два блока рядом</option>
+                </select>
+              </div>
+              <span class="hint">До 1000 строк без усечения. Код сравнивается точно: регистр, пробелы, отступы и переносы учитываются независимо от текстовых параметров.</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="opt-head" id="optHead" aria-expanded="false" aria-controls="optBlock" style="border:1px solid var(--border);border-radius:var(--r);background:var(--elev);margin-top:12px">
+          <svg style="width:16px;height:16px;stroke:var(--text-3)"><use href="#i-set"></use></svg>
+          <span>
+            <span class="oh-t" style="display:block">Параметры сравнения</span>
+            <span class="oh-s">Регистр, пробелы, пунктуация, форматирование, перемещения</span>
+          </span>
+          <svg class="chev"><use href="#i-chev-down"></use></svg>
+        </button>
+        <div class="opt-block" id="optBlock" style="margin-top:6px;border-top-left-radius:0;border-top-right-radius:0">
+          <div class="opt-body">
+            <div class="opt-grid" id="optGrid">
+              <label class="switch"><input type="checkbox" data-opt="case"><span class="trk"></span><span class="sw-txt"><b>Учитывать регистр</b><span>«Договор» и «договор» будут различаться</span></span></label>
+              <label class="switch"><input type="checkbox" data-opt="ws" checked><span class="trk"></span><span class="sw-txt"><b>Учитывать пробелы</b><span>Лишние пробелы считаются различием</span></span></label>
+              <label class="switch"><input type="checkbox" data-opt="punct" checked><span class="trk"></span><span class="sw-txt"><b>Учитывать пунктуацию</b><span>Запятые, точки и тире влияют на результат</span></span></label>
+              <label class="switch"><input type="checkbox" data-opt="nl" checked><span class="trk"></span><span class="sw-txt"><b>Учитывать переносы строк</b><span>Разбиение на абзацы имеет значение</span></span></label>
+              <label class="switch"><input type="checkbox" data-opt="fmt"><span class="trk"></span><span class="sw-txt"><b>Учитывать форматирование</b><span>Жирный, курсив, стили — если формат позволяет</span></span></label>
+              <label class="switch"><input type="checkbox" data-opt="moves" checked><span class="trk"></span><span class="sw-txt"><b>Обнаруживать перемещения</b><span>Перенесённые фрагменты отмечаются отдельно</span></span></label>
+            </div>
+            <div class="opt-sub">
+              <label class="switch" style="padding-top:0"><input type="checkbox" id="optCrossLang"><span class="trk"></span><span class="sw-txt"><b>Сравнение документов на разных языках</b><span>Межъязыковое сопоставление и проверка формализованных данных</span></span></label>
+              <div id="crossLangBox" hidden style="margin-top:8px">
+                <div class="row">
+                  <div class="field" style="max-width:190px">
+                    <span class="lab">Язык оригинала</span>
+                    <select class="select" id="langA"><option value="ru">Русский</option><option value="en">Английский</option><option value="zh">Китайский</option></select>
+                  </div>
+                  <div class="field" style="max-width:190px">
+                    <span class="lab">Язык проверяемой версии</span>
+                    <select class="select" id="langB"><option value="ru">Русский</option><option value="en" selected>Английский</option><option value="zh">Китайский</option></select>
+                  </div>
+                  <label class="switch" style="max-width:230px"><input type="checkbox" id="langAuto" checked><span class="trk"></span><span class="sw-txt"><b>Определять автоматически</b><span>Язык по содержимому документа</span></span></label>
+                </div>
+                <p class="hint" style="margin-top:6px">Межъязыковая сверка пользовательских данных пока недоступна. Языковые пакеты будут доступны в настройках после подключения моделей.</p>
+              </div>
+            </div>
+            <div class="opt-sub" id="excelOpts" hidden>
+              <div class="row">
+                <div class="field" style="max-width:200px">
+                  <span class="lab">Режим сравнения таблиц</span>
+                  <select class="select" id="xlMode">
+                    <option value="cells">По расположению ячеек</option>
+                    <option value="records" selected>По содержанию записей</option>
+                  </select>
+                </div>
+                <div class="field" style="max-width:170px"><span class="lab">Лист</span><select class="select" id="xlSheet"><option>Реестр</option><option>Свод</option></select></div>
+                <div class="field" style="max-width:140px"><span class="lab">Строка заголовков</span><select class="select" id="xlHeader"><option>1</option><option>2</option><option>3</option></select></div>
+                <div class="field" style="max-width:180px"><span class="lab">Идентификатор записи</span><select class="select" id="xlKey"><option>Код</option><option>Наименование</option><option>Код + Наименование</option></select></div>
+              </div>
+              <div class="row" style="margin-top:6px">
+                <label class="switch"><input type="checkbox" id="xlValues" checked><span class="trk"></span><span class="sw-txt"><b>Сравнивать значения</b></span></label>
+                <label class="switch"><input type="checkbox" id="xlFormulas"><span class="trk"></span><span class="sw-txt"><b>Сравнивать формулы</b></span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scn-wrap">
+          <p class="sec-title">Демонстрационные примеры <span class="badge badge-demo" style="text-transform:none;letter-spacing:0">демо</span></p>
+          <div class="scn-list" id="scnList"></div>
+        </div>
+
+        <div class="action-bar">
+          <div class="grow">
+            <button class="btn btn-primary btn-lg" id="btnCompare"><svg><use href="#i-res"></use></svg>Сравнить</button>
+            <button class="btn" id="btnReset"><svg><use href="#i-refresh"></use></svg>Очистить</button>
+          </div>
+          <div class="row">
+            <span class="badge badge-demo">Локальная обработка · DOCX, PDF и XLSX пока недоступны</span>
+          </div>
+        </div>
+        <div id="newState" role="status" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <!-- ---------- ЭКРАН 2: РЕЗУЛЬТАТЫ ---------- -->
+    <main class="screen" id="screen-results"><div id="resRoot" style="display:flex;flex-direction:column;height:100%;min-height:0"></div></main>
+
+    <!-- ---------- ЭКРАН 3: ИСТОРИЯ ---------- -->
+    <main class="screen" id="screen-history">
+      <div class="wrap">
+        <div class="hist-tools">
+          <div class="search-box has" style="flex:1;max-width:320px">
+            <svg><use href="#i-search"></use></svg>
+            <input class="input" id="histSearch" placeholder="Поиск по названиям и файлам">
+          </div>
+          <select class="select" id="histFilter" style="max-width:200px">
+            <option value="">Все типы сравнения</option>
+            <option value="word">Word</option>
+            <option value="pdf">PDF</option>
+            <option value="excel">Excel</option>
+            <option value="text">Текст</option>
+            <option value="code">Код</option>
+            <option value="cross">Разные языки</option>
+          </select>
+          <button class="btn btn-ghost" id="btnClearHist" style="margin-left:auto"><svg><use href="#i-trash"></use></svg>Очистить историю</button>
+        </div>
+        <div class="hist-list" id="histList"></div>
+      </div>
+    </main>
+
+    <!-- ---------- ЭКРАН 4: НАСТРОЙКИ ---------- -->
+    <main class="screen" id="screen-settings">
+      <div class="wrap">
+        <div class="set-grid">
+          <div class="set-nav" id="setNav">
+            <button class="set-btn on" data-cat="look"><svg><use href="#i-sun"></use></svg>Внешний вид</button>
+            <button class="set-btn" data-cat="lang"><svg><use href="#i-globe"></use></svg>Язык интерфейса</button>
+            <button class="set-btn" data-cat="cmp"><svg><use href="#i-res"></use></svg>Параметры сравнения</button>
+            <button class="set-btn" data-cat="packs"><svg><use href="#i-pack"></use></svg>Языковые пакеты</button>
+            <button class="set-btn" data-cat="api"><svg><use href="#i-sparkle"></use></svg>Подключение API</button>
+            <button class="set-btn" data-cat="hist"><svg><use href="#i-hist"></use></svg>История сравнений</button>
+            <button class="set-btn" data-cat="privacy"><svg><use href="#i-shield"></use></svg>Конфиденциальность</button>
+            <button class="set-btn" data-cat="about"><svg><use href="#i-info"></use></svg>О приложении</button>
+          </div>
+          <div id="setPanels">
+            <!-- Внешний вид -->
+            <section class="set-panel on" data-panel="look">
+              <div class="card"><div class="card-h"><h2>Внешний вид</h2><span class="badge badge-demo">сохраняется локально</span></div>
+                <div class="card-b">
+                  <div class="set-line"><div class="sl-t">Тема оформления<span>Светлая, тёмная или как в системе</span></div>
+                    <div class="sl-c">
+                      <div class="segmented" id="themeSeg">
+                        <button class="seg" data-theme-val="light"><svg><use href="#i-sun"></use></svg>Светлая</button>
+                        <button class="seg" data-theme-val="dark"><svg><use href="#i-moon"></use></svg>Тёмная</button>
+                        <button class="seg" data-theme-val="system">Системная</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="set-line"><div class="sl-t">Плотность интерфейса<span>Компактный режим для небольших экранов и больших документов</span></div>
+                    <div class="sl-c">
+                      <div class="segmented" id="densSeg">
+                        <button class="seg" data-dens="normal">Обычная</button>
+                        <button class="seg" data-dens="compact">Компактная</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="set-line"><div class="sl-t">Цвета изменений<span>Зелёный — добавлено, красный — удалено, оранжевый — изменено, синий — перемещено</span></div>
+                    <div class="sl-c" style="gap:6px">
+                      <span class="badge b-add">добавлено</span><span class="badge b-del">удалено</span><span class="badge b-mod">изменено</span><span class="badge b-mov">перемещено</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Язык интерфейса -->
+            <section class="set-panel" data-panel="lang">
+              <div class="card"><div class="card-h"><h2>Язык интерфейса</h2></div>
+                <div class="card-b">
+                  <div class="set-line"><div class="sl-t">Язык приложения<span>Интерфейс подготовлен к дальнейшей локализации</span></div>
+                    <div class="sl-c"><select class="select" id="uiLang" style="min-width:190px"><option value="ru">Русский</option><option value="en" disabled>English (в разработке)</option><option value="zh" disabled>中文 (в разработке)</option></select></div>
+                  </div>
+                  <div class="set-line"><div class="sl-t">Форматы дат и чисел<span>Используется русская локаль: 31.12.2026, 1 500,50</span></div>
+                    <div class="sl-c"><span class="pill">ru-RU</span></div>
+                  </div>
+                  <p class="hint" style="margin-top:8px">Все строки интерфейса собраны в одном словаре внутри файла — добавление нового языка не требует переработки разметки.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Параметры сравнения -->
+            <section class="set-panel" data-panel="cmp">
+              <div class="card"><div class="card-h"><h2>Параметры сравнения по умолчанию</h2></div>
+                <div class="card-b">
+                  <div class="opt-grid" id="defOptGrid">
+                    <label class="switch"><input type="checkbox" data-defopt="case"><span class="trk"></span><span class="sw-txt"><b>Учитывать регистр</b></span></label>
+                    <label class="switch"><input type="checkbox" data-defopt="ws" checked><span class="trk"></span><span class="sw-txt"><b>Учитывать пробелы</b></span></label>
+                    <label class="switch"><input type="checkbox" data-defopt="punct" checked><span class="trk"></span><span class="sw-txt"><b>Учитывать пунктуацию</b></span></label>
+                    <label class="switch"><input type="checkbox" data-defopt="nl" checked><span class="trk"></span><span class="sw-txt"><b>Учитывать переносы строк</b></span></label>
+                    <label class="switch"><input type="checkbox" data-defopt="fmt"><span class="trk"></span><span class="sw-txt"><b>Учитывать форматирование</b></span></label>
+                    <label class="switch"><input type="checkbox" data-defopt="moves" checked><span class="trk"></span><span class="sw-txt"><b>Обнаруживать перемещения</b></span></label>
+                  </div>
+                  <div class="set-line" style="border-bottom:0"><div class="sl-t">Включать контекст в реестр изменений<span>Показывать соседние абзацы при раскрытии</span></div>
+                    <div class="sl-c"><label class="switch" style="padding:0"><input type="checkbox" data-defopt="ctx" checked><span class="trk"></span></label></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Языковые пакеты -->
+            <section class="set-panel" data-panel="packs">
+              <div class="card"><div class="card-h"><h2>Автономные языковые пакеты</h2><span class="badge badge-demo">пока недоступны</span></div>
+                <div class="card-b">
+                  <div class="notice"><svg><use href="#i-info"></use></svg><div>Модели перевода ещё не подключены. Установка пакетов пока недоступна; размеры и поддерживаемые языковые пары будут указаны после выбора моделей.</div></div>
+                  <div id="packList" style="display:flex;flex-direction:column;gap:7px"></div>
+                  <p class="hint" style="margin-top:9px">Пакеты будут храниться локально на устройстве. После установки межъязыковое сравнение выполняется полностью офлайн.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- API -->
+            <section class="set-panel" data-panel="api">
+              <div class="card"><div class="card-h"><h2>Подключение нейросети</h2><span class="badge badge-demo">необязательно</span></div>
+                <div class="card-b">
+                  <div class="notice warn"><svg><use href="#i-alert"></use></svg><div><b>Внимание.</b> При использовании интеллектуальных функций содержимое сравниваемых документов и результаты сравнения передаются выбранному внешнему сервису. Основная функциональность приложения работает без подключения.</div></div>
+                  <div class="row" style="align-items:flex-end">
+                    <div class="field" style="max-width:230px">
+                      <span class="lab">Поставщик</span>
+                      <select class="select" id="apiProv">
+                        <option value="openai">OpenAI</option>
+                        <option value="groq">Groq</option>
+                        <option value="gemini">Gemini</option>
+                        <option value="deepseek">DeepSeek</option>
+                        <option value="openrouter">OpenRouter</option>
+                        <option value="custom">Пользовательский API</option>
+                      </select>
+                    </div>
+                    <div class="field grow">
+                      <span class="lab">Адрес API</span>
+                      <input class="input" id="apiUrl" placeholder="https://api.example.com/v1/chat/completions" value="https://api.openai.com/v1/chat/completions">
+                    </div>
+                  </div>
+                  <div class="row" style="margin-top:9px;align-items:flex-end">
+                    <div class="field grow">
+                      <span class="lab">API-ключ</span>
+                      <div class="input-wrap">
+                        <input class="input" id="apiKey" type="password" placeholder="sk-…" autocomplete="off">
+                        <button class="eye" id="apiEye" aria-label="Показать ключ"><svg><use href="#i-eye"></use></svg></button>
+                      </div>
+                    </div>
+                    <div class="field" style="max-width:190px">
+                      <span class="lab">Название модели</span>
+                      <input class="input" id="apiModel" placeholder="gpt-4o-mini" value="gpt-4o-mini">
+                    </div>
+                  </div>
+                  <div class="row" style="margin-top:11px">
+                    <button class="btn btn-soft" id="apiTest"><svg><use href="#i-check"></use></svg>Проверить подключение</button>
+                    <button class="btn btn-primary" id="apiSave"><svg><use href="#i-save"></use></svg>Сохранить</button>
+                    <button class="btn btn-danger" id="apiDel"><svg><use href="#i-trash"></use></svg>Удалить подключение</button>
+                  </div>
+                  <div id="apiStatus" class="hint" style="margin-top:9px">Подключение не настроено. Интеллектуальные функции недоступны, интерфейс работает полностью.</div>
+                  <p class="hint" style="margin-top:9px">В прототипе ключ не сохраняется и не передаётся: поле используется только для демонстрации интерфейса. Сохраняются лишь поставщик, адрес и название модели.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- История -->
+            <section class="set-panel" data-panel="hist">
+              <div class="card"><div class="card-h"><h2>История сравнений</h2></div>
+                <div class="card-b">
+                  <div class="set-line"><div class="sl-t">Сохранять историю сравнений<span>Названия документов, тип, дата и количество различий</span></div>
+                    <div class="sl-c"><label class="switch" style="padding:0"><input type="checkbox" id="histSave" checked><span class="trk"></span></label></div>
+                  </div>
+                  <div class="set-line"><div class="sl-t">Хранить не более<span>Более старые записи удаляются автоматически</span></div>
+                    <div class="sl-c"><select class="select" id="histLimit" style="min-width:120px"><option>20</option><option selected>50</option><option>100</option></select></div>
+                  </div>
+                  <div class="set-line"><div class="sl-t">Записей в истории<span id="histCountLbl">0</span></div>
+                    <div class="sl-c"><button class="btn btn-danger btn-sm" id="histClear2"><svg><use href="#i-trash"></use></svg>Очистить</button></div>
+                  </div>
+                  <p class="hint" style="margin-top:6px">История хранится только в этом браузере (localStorage). Содержимое документов в историю не записывается.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Конфиденциальность -->
+            <section class="set-panel" data-panel="privacy">
+              <div class="card"><div class="card-h"><h2>Конфиденциальность и локальное хранение</h2></div>
+                <div class="card-b">
+                  <div class="prose">
+                    <p><b>Обработка на устройстве.</b> Сравнение, поиск и формирование отчётов выполняются в браузере. Документы не загружаются на серверы, регистрация и подписка не требуются.</p>
+                    <p><b>Что сохраняется локально:</b> тема, плотность и состояние боковой панели, параметры сравнения, закрытие приветствия, настройки истории, сведения о сравнениях без содержимого документов, поставщик, адрес и модель API. Модели перевода не установлены.</p>
+                    <p><b>Что не сохраняется:</b> API-ключ, содержимое загруженных файлов, исходный текст документов.</p>
+                    <p><b>Исходные документы не изменяются.</b> Отчёты и сравнительные документы формируются отдельно.</p>
+                    <p><b>Передача данных.</b> В этой версии внешние запросы отсутствуют. Функции нейросетей пока не подключены; их будущая работа потребует отдельного согласия на отправляемые данные.</p>
+                  </div>
+                  <div class="row" style="margin-top:11px">
+                    <button class="btn" id="btnWipeLocal"><svg><use href="#i-trash"></use></svg>Удалить локальные данные</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- О приложении -->
+            <section class="set-panel" data-panel="about">
+              <div class="card"><div class="card-h"><h2>О приложении</h2><span class="badge badge-demo">прототип</span></div>
+                <div class="card-b">
+                  <div class="kv" style="margin-bottom:11px">
+                    <b>Продукт</b><span>View&amp;Detect — сравнение документов, таблиц и кода</span>
+                    <b>Версия</b><span>0.2 — оболочка, автономная сборка</span>
+                    <b>Файл</b><span>View&amp;Detect.html — один файл, без внешних зависимостей</span>
+                    <b>Работа</b><span>офлайн, без установки, сервера и регистрации</span>
+                  </div>
+                  <p>Текст и код сравниваются локально через JsDiff; код до 1000 строк обрабатывается точно, доступна отмена. Простые CSV и отдельные демопримеры пока используют прежний движок. Доступны история сведений и TXT/CSV/HTML. DOCX, PDF, XLSX, языковые модели и API ещё не подключены.</p>
+                  <details style="margin-top:12px"><summary>Технические сведения и лицензии</summary>
+                  <p class="sec-title">Планируемые программные движки</p>
+                  <div class="prose">
+                    <p>Для пользовательского текста и кода встроен JsDiff 9.0.0 (BSD-3-Clause), вычисления выполняются в Worker. Полное лицензионное уведомление включено в HTML. Прежние адаптеры сохранены для демопримеров и CSV. Технологическая база дальнейших этапов:</p>
+                    <p>• <b>Daff</b> — сравнение таблиц, лицензия MIT.<br>
+                       • <b>JsDiff</b> — сравнение текстов, лицензия BSD-3-Clause.<br>
+                       • <b>Transformers.js</b> — автономные языковые модели, Apache 2.0.<br>
+                       • <b>Linguist</b> — технические решения для автономного перевода, BSD-3-Clause.</p>
+                    <p>Из этого списка встроен только JsDiff. Основа интерфейса — согласованный прототип Genspark.</p>
+                  </div>
+                  </details><div class="row" style="margin-top:12px">
+                    <button class="btn" id="btnResetSettings"><svg><use href="#i-refresh"></use></svg>Сбросить все настройки</button>
+                    <button class="btn btn-ghost" id="btnDemoTour">Открыть демонстрационный пример</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="tabbar" aria-label="Мобильная навигация" id="tabbar">
+      <button class="tab on" data-screen="new"><svg><use href="#i-new"></use></svg>Новое</button>
+      <button class="tab" data-screen="results"><svg><use href="#i-res"></use></svg>Результаты<i class="tdot" id="tabDot" hidden></i></button>
+      <button class="tab" data-screen="history"><svg><use href="#i-hist"></use></svg>История</button>
+      <button class="tab" data-screen="settings"><svg><use href="#i-set"></use></svg>Настройки</button>
+    </nav>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-h"><h3 id="modalTitle">Заголовок</h3><span id="modalBadge"></span><button class="icon-btn" id="modalClose" aria-label="Закрыть"><svg><use href="#i-x"></use></svg></button></div>
+  <div class="modal-b" id="modalBody"></div>
+  <div class="modal-f" id="modalFoot"></div>
+</div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true">
+  <div class="drawer-h"><h3 id="drawerTitle">Панель</h3><button class="icon-btn" id="drawerClose" aria-label="Закрыть"><svg><use href="#i-x"></use></svg></button></div>
+  <div class="drawer-b" id="drawerBody"></div>
+</div>
+<div class="toasts" id="toasts"></div>
+<script>/* VIEW_DETECT_SCRIPT */</script>
+
+</body>
+</html>

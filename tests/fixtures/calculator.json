@@ -1,0 +1,16 @@
+{
+  "original": "const calculator = {\n    result: 0,\n    history: [],\n    precision: 2,\n\n    add(a, b) {\n        return a + b;\n    },\n\n    subtract(a, b) {\n        return a - b;\n    },\n\n    multiply(a, b) {\n        return a * b;\n    },\n\n    divide(a, b) {\n        if (b === 0) {\n            return \"Division by zero\";\n        }\n        return a / b;\n    },\n\n    power(a, b) {\n        return Math.pow(a, b);\n    },\n\n    calculate(a, b, operation) {\n        let value = this[operation](a, b);\n        if (typeof value === \"number\") {\n            value = Number(value.toFixed(this.precision));\n        }\n        this.result = value;\n        this.history.push(value);\n        return value;\n    },\n\n    clear() {\n        this.result = 0;\n        this.history = [];\n    },\n\n    showHistory() {\n        console.log(this.history);\n    }\n};\n\nconsole.log(calculator.calculate(10, 5, \"add\"));\nconsole.log(calculator.calculate(20, 4, \"divide\"));\ncalculator.showHistory();",
+  "modified": "const calculator = {\n    result: 0,\n    history: [],\n    precision: 4,\n\n    add(a, b) {\n        return a + b + 1;\n    },\n\n    subtract(a, b) {\n        return a - b;\n    },\n\n    multiply(a, b) {\n        return a * b * 2;\n    },\n\n    divide(a, b) {\n        if (b === 0) {\n            return \"Cannot divide by zero\";\n        }\n        return a / b;\n    },\n\n    power(a, b) {\n        return Math.pow(a, b);\n    },\n\n    calculate(a, b, operation) {\n        let value = this[operation](a, b);\n        if (typeof value === \"number\") {\n            value = Number(value.toFixed(this.precision));\n        }\n        this.history.push(value);\n        this.result = value;\n        return value;\n    },\n\n    clear() {\n        this.result = 0;\n    },\n\n    showHistory() {\n        console.table(this.history);\n    }\n};\n\nconsole.log(calculator.calculate(15, 5, \"add\"));\nconsole.log(calculator.calculate(20, 2, \"divide\"));\nconsole.log(calculator.calculate(3, 4, \"power\"));\ncalculator.showHistory();",
+  "expected": [
+    "precision 2→4",
+    "add +1",
+    "multiply ×2",
+    "divide error text",
+    "result/history command order",
+    "remove history reset",
+    "console.log→console.table",
+    "add argument 10→15",
+    "divide argument 4→2",
+    "new power call"
+  ]
+}

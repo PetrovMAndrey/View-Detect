@@ -1,0 +1,42 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const crypto=require('node:crypto');
+const html=fs.readFileSync('tests/fixtures/prototype-stage1.html','utf8');
+let script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+// Test-only exposure in memory. The original HTML is never rewritten.
+script=script.slice(0,script.indexOf('if (document.readyState'))+'globalThis.api={Diff,Engines,parseCSV,paragraphsToBlocks};})();';
+const context={};vm.createContext(context);vm.runInContext(script,context);
+const a=context.api, opts={case:true,ws:true,punct:true};
+test('baseline HTML SHA256 is unchanged',()=>assert.equal(crypto.createHash('sha256').update(html).digest('hex'),'b994b421b98d82639e89efdba0227beb3b54dcaa2534e9c69bde73d77cc3f0bc'));
+test('identical ordinary text',()=>assert.equal(a.Engines.text.blockCompare(a.paragraphsToBlocks('hello world'),a.paragraphsToBlocks('hello world'),opts).changes.length,0));
+test('code value change',()=>assert.equal(a.Engines.code.compare(['const n=1;'],['const n=2;'],'js',{ws:false}).changes.length,1));
+// These characterize confirmed defects, NOT acceptance of incorrect product behavior.
+test('KNOWN DEFECT: indentation lost',()=>assert.equal(a.Engines.code.compare(['  x()'],['    x()'],'js',{ws:false}).changes.length,0));
+test('KNOWN DEFECT: identical punctuation produces false changes',()=>assert.equal(a.Engines.text.blockCompare(a.paragraphsToBlocks('!!!'),a.paragraphsToBlocks('!!!'),opts).changes.length,2));
+test('KNOWN DEFECT: quoted CSV split incorrectly',()=>assert.equal(a.parseCSV('id,name\n1,"a,b"')[1].length,3));
+test('KNOWN DEFECT: identical duplicate keys',()=>assert.equal(a.Engines.table.compare(['id','v'],[['x','1'],['x','2']],[['x','1'],['x','2']],0,{formulas:true}).changes.length,3));
+test('KNOWN DEFECT: 600 lines, two edits inflate replacement',()=>{const A=Array.from({length:600},(_,i)=>'line '+i),B=A.slice();B[10]='edit 10';B[590]='edit 590';assert.equal(a.Diff.lcs(A,B).filter(x=>x[0]==='del').length,581);});
+test('calculator source fidelity and coverage baseline',()=>{
+ const fixture=JSON.parse(fs.readFileSync('tests/fixtures/calculator.json','utf8'));
+ const agreement=fs.readFileSync('AGREEMENTS.md','utf8');
+ const source=[...agreement.matchAll(/```javascript\r?\n([\s\S]*?)```/g)].map(x=>x[1].replace(/\r\n/g,'\n').trimEnd());
+ assert.equal(fixture.original,source[0]);assert.equal(fixture.modified,source[1]);
+ const r=a.Engines.code.compare(fixture.original.split('\n'),fixture.modified.split('\n'),'js',{ws:false});
+ const groups=JSON.parse(JSON.stringify(r.changes));
+ fs.mkdirSync('tests/results',{recursive:true});
+ fs.writeFileSync('tests/results/calculator-baseline.json',JSON.stringify({groups:groups.length,changes:groups,expected:fixture.expected},null,2));
+ assert.equal(fixture.expected.length,10);
+ for(const side of ['original','modified'])assert.ok(fixture[side].includes('const calculator'));
+ assert.ok(groups.length>0);
+ assert.equal(groups.length,9);
+ assert.equal(groups[4].type,'del');assert.equal(groups[5].type,'add');
+ assert.equal(groups[4].oldText,groups[5].newText);
+ assert.ok(groups[8].oldText.includes('calculate(10, 5'));
+ assert.ok(groups[8].oldText.includes('calculate(20, 4'));
+ assert.ok(groups[8].newText.includes('calculate(15, 5'));
+ assert.ok(groups[8].newText.includes('calculate(20, 2'));
+ assert.ok(groups[8].newText.includes('calculate(3, 4'));
+ console.log('Calculator baseline groups:',groups.length);
+});

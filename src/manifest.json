@@ -1,0 +1,20 @@
+[
+  "js/00-bootstrap.js",
+  "js/01-utilities.js",
+  "js/02-storage.js",
+  "js/03-examples.js",
+  "js/04-engines.js",
+  "js/05-state.js",
+  "js/06-syntax.js",
+  "js/07-result-model.js",
+  "js/07a-core-adapter.js",
+  "js/08-results-ui.js",
+  "js/09-result-actions.js",
+  "js/10-input-comparison.js",
+  "js/11-history.js",
+  "js/12-settings.js",
+  "js/13-export.js",
+  "js/14-input-events.js",
+  "js/15-settings-shell-events.js",
+  "js/16-init.js"
+]

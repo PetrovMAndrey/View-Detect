@@ -1,0 +1,22 @@
+{
+  "name": "view-detect-stage1",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/baseline.test.cjs tests/core.test.cjs",
+    "test:browser": "node tests/stage2.cjs",
+    "build": "node scripts/build.cjs",
+    "build:check": "node scripts/build.cjs --check",
+    "test:stage1": "node tests/browser.cjs",
+    "test:sidebar": "node tests/sidebar-resize.cjs",
+    "test:core-browser": "node tests/stage3.cjs",
+    "test:input-modes": "node tests/input-modes.cjs",
+    "prepare:pages": "node scripts/prepare-pages.cjs"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "6.5.438",
+    "playwright": "1.65.2"
+  },
+  "dependencies": {
+    "diff": "9.0.0"
+  }
+}

@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Stage 1 isolated capabilities probe</title>
+<p>Test fixture only. No application changes, models or network dependencies.</p>
+<script>
+const openDB=()=>new Promise((resolve,reject)=>{const r=indexedDB.open('view-detect-stage1-probe',1);r.onupgradeneeded=()=>r.result.createObjectStore('test');r.onerror=()=>reject(r.error);r.onsuccess=()=>resolve(r.result);});
+window.readProbe=async()=>{const db=await openDB();try{return await new Promise((resolve,reject)=>{const r=db.transaction('test').objectStore('test').get('key');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}finally{db.close();}};
+window.runProbe=async()=>{
+ const result={protocol:location.protocol,secureContext:isSecureContext};
+ const blob=new Blob(['onmessage=()=>postMessage(42)'],{type:'text/javascript'}),uri=URL.createObjectURL(blob);
+ try{result.worker=await new Promise((resolve,reject)=>{const w=new Worker(uri);const timer=setTimeout(()=>{w.terminate();reject(Error('worker timeout'));},5000);w.onmessage=e=>{clearTimeout(timer);w.terminate();resolve(e.data);};w.onerror=e=>{clearTimeout(timer);w.terminate();reject(Error(e.message));};w.postMessage(0);});}finally{URL.revokeObjectURL(uri);}
+ const wasm=new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,127,3,2,1,0,7,10,1,6,97,110,115,119,101,114,0,0,10,6,1,4,0,65,42,11]);
+ result.wasm=(await WebAssembly.instantiate(wasm)).instance.exports.answer();
+ const db=await openDB();await new Promise((resolve,reject)=>{const tx=db.transaction('test','readwrite');tx.objectStore('test').put('persisted','key');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();
+ return result;
+};
+</script>

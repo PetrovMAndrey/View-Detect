@@ -1,0 +1,20 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const core=require('../src/core.js');const cmp=(a,b,o={})=>core.compare(a,b,'code',o);
+const validate=r=>{
+ assert.equal(r.stats.all,r.changes.length);assert.equal(new Set(r.changes.map(c=>c.id)).size,r.changes.length);
+ for(const c of r.changes)for(const side of ['old','new']){const pos=c[side+'Position'];if(pos)assert.equal(r.materials[pos.materialId].text.slice(pos.start,pos.end),c[side+'Text']);assert.equal(c[side+'Segs'].map(s=>s.s).join(''),c[side+'Text']);}
+ for(const m of Object.values(r.materials))for(const record of m.records){assert.equal(record.normalized.map.length,Array.from(record.normalized.value).length);for(const span of record.normalized.map)assert.ok(span.start>=0&&span.end<=record.text.length);}
+ assert.equal(r.alignment.filter(x=>x.type!=='add'&&x.type!=='mov').map(x=>x.textA).join(''),r.materials.a.text);
+ assert.equal(r.alignment.filter(x=>x.type!=='del'&&x.type!=='move-source').map(x=>x.textB).join(''),r.materials.b.text);
+};
+for(const text of ['', '!!!','😀中文 русский\r\n\n  X\t','same\nsame\n'])test('identical '+JSON.stringify(text),()=>{const r=cmp(text,text);validate(r);assert.equal(r.changes.length,0);});
+for(const [a,b] of [['  x()','    x()'],['X','x'],['a\nb','a\r\nb'],['a\n','a'],['a\tb','a b'],['x=1','x=2'],['😀a','😀b'],['中文甲','中文乙'],['a\n\nb','a\nb'],['','new'],['old','']])test('exact '+JSON.stringify([a,b]),()=>{const r=cmp(a,b);validate(r);assert.ok(r.changes.length);assert.deepEqual(r.changes,cmp(a,b).changes);});
+test('1000 lines two far-apart edits stay small',()=>{const a=Array.from({length:1000},(_,i)=>'line '+i);const b=a.slice();b[10]='edit ten';b[990]='edit 990';const r=cmp(a.join('\n'),b.join('\n'));validate(r);assert.equal(r.changes.length,2);});
+test('1001 lines rejected, not truncated',()=>assert.throws(()=>cmp('x\n'.repeat(1001),'x'),/1000/));
+test('unique move does not double-count',()=>{const r=cmp('a();\nb();\nc();\n','b();\na();\nc();\n');validate(r);assert.equal(r.changes.length,1);assert.equal(r.changes[0].type,'mov');});
+test('insertion does not move all later lines',()=>{const r=cmp('a\nb\nc\n','new\na\nb\nc\n');validate(r);assert.equal(r.stats.mov,0);assert.equal(r.stats.add,1);});
+test('repeat occurrences maintain source ranges',()=>validate(cmp('same\nsame\nother\n','same\nother\nsame\n')));
+test('text normalization and original offsets',()=>{const r=core.compare('  ПРИВЕТ,  мир','привет мир','text',{ws:false,case:false,punct:false});assert.equal(r.changes.length,0);validate(r);const s=core.compare('А Б','а В','text',{case:false});validate(s);assert.equal(s.changes.length,1);assert.equal(s.changes[0].oldSegs.filter(x=>x.chg).map(x=>x.s).join(''),'Б');});
+test('text technical newline ignored; paragraphs retained',()=>{assert.equal(core.compare('hello\r\nworld','hello world','text',{nl:false}).changes.length,0);assert.ok(core.compare('hello\n\nworld','hello world','text',{nl:false}).changes.length);});
+test('normalized strings retain reverse mapping',()=>{const n=core.normalize('😀 A  Б',{case:false,punct:true,ws:false,nl:true});assert.equal(n.value,'😀 a б');for(const m of n.map)assert.ok(m.end>m.start);});
+test('calculator complete coverage and move classification',()=>{const f=JSON.parse(fs.readFileSync('tests/fixtures/calculator.json'));const r=cmp(f.original,f.modified);validate(r);assert.ok(r.changes.some(c=>c.type==='mov'&&c.oldText.includes('this.result = value')));const old=r.changes.map(c=>c.oldText).join(''),next=r.changes.map(c=>c.newText).join('');for(const s of ['precision: 2','a + b;','a * b;','Division by zero','this.history = [];','console.log(this.history)','calculate(10, 5','calculate(20, 4'])assert.ok(old.includes(s),s);for(const s of ['precision: 4','a + b + 1','a * b * 2','Cannot divide by zero','console.table','calculate(15, 5','calculate(20, 2','calculate(3, 4'])assert.ok(next.includes(s),s);fs.mkdirSync('tests/results/stage3',{recursive:true});fs.writeFileSync('tests/results/stage3/calculator.json',JSON.stringify(r,null,2));});
